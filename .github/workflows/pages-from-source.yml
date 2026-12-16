@@ -1,7 +1,7 @@
-# BUILD — ONE SOURCE, TWO ADDRESSES. Publish only the pinned public site and the arcade runtime.
-# Fiction: Janitor points both readers at their source shelves; only the delivery tray holds copies.
+# BUILD — LIVE SITE, FIXED ARCADE. Resolve site main at checkout; keep the arcade pin and artifact allowlist.
+# Fiction: Janitor takes today's sheet from the main shelf and stamps its SHA on the dispatch record.
 # GROTHCORE 🌻
-name: Pages from pinned public sources
+name: Pages from public sources
 on:
   workflow_dispatch:
 concurrency:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: kbr-/kbr-.github.io
-          ref: 08d20691a4395fec050cbfbe8ca247e976106e85
+          ref: refs/heads/main
           path: source-site
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -29,6 +29,7 @@ jobs:
       - name: Assemble public Pages artifact
         run: |
           mkdir publish
+          git -C source-site rev-parse HEAD
           git -C source-site archive --output="$RUNNER_TEMP/site.tar" HEAD comics emblemat-original.png grothpunk index.html sigma
           git -C source-arcade archive --output="$RUNNER_TEMP/arcade.tar" --prefix=claudopus-vs-astralisk/ HEAD assets engine.js game.js icon.svg index.html planner.js style.css
           tar -xf "$RUNNER_TEMP/site.tar" -C publish
