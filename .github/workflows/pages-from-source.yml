@@ -3,6 +3,8 @@
 # GROTHCORE 🌻
 name: Pages from public sources
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 concurrency:
   group: pages
