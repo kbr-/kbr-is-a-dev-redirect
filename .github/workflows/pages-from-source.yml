@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir publish
           git -C source-site rev-parse HEAD
-          git -C source-site archive --output="$RUNNER_TEMP/site.tar" HEAD comics emblemat-original.png grothpunk index.html sigma
+          git -C source-site archive --output="$RUNNER_TEMP/site.tar" HEAD comics emblemat-original.png grothpunk index.html one-two-zero/index.html sigma
           git -C source-arcade archive --output="$RUNNER_TEMP/arcade.tar" --prefix=claudopus-vs-astralisk/ HEAD assets engine.js game.js icon.svg index.html planner.js style.css
           tar -xf "$RUNNER_TEMP/site.tar" -C publish
           tar -xf "$RUNNER_TEMP/arcade.tar" -C publish
